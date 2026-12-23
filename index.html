@@ -1722,7 +1722,7 @@ window.__amuApply=function(d){
   var APP="travel";
   var CFG='amu_sync_'+APP, LAST='amu_lastts_'+APP;
   var cfg={}; try{cfg=JSON.parse(localStorage.getItem(CFG)||'{}')||{};}catch(e){}
-  var S={base:(cfg.base||'https://textdb.dev/api/data/amutrfudyv3vs').replace(/\/+$/,''),key:cfg.key||'',on:false,ts:0,busy:false,timer:null,pushT:null};
+  var S={base:((cfg.base&&cfg.base.indexOf('textdb.dev')>=0)?cfg.base:'https://textdb.dev/api/data/amutrfudyv3vs').replace(/\/+$/,''),key:cfg.key||'',on:false,ts:0,busy:false,timer:null,pushT:null};
   function api(p){if(S.base.indexOf('textdb.dev')>=0)return S.base;return S.base+'/api/app/'+APP+'/'+p;}
   function hdr(extra){var h=extra||{};if(S.key)h['X-Sync-Key']=S.key;return h;}
   function badge(state,tip){
