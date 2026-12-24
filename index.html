@@ -14,7 +14,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans G
 header{background:linear-gradient(135deg,#14532d 0%,#166534 45%,#0f766e 100%);color:#fff;
   padding:10px 14px 11px;flex-shrink:0;position:relative;z-index:10;
   border-bottom:3px solid #d4a017}
-h1{font-family:"Kaiti SC","KaiTi","STKaiti",serif;font-size:clamp(18px,5.2vw,30px);text-align:center;
+h1{font-family:"Kaiti SC","KaiTi","STKaiti",serif;font-size:clamp(15px,4.4vw,24px);text-align:center;
   letter-spacing:2px;font-weight:700;background:linear-gradient(180deg,#fff3c4,#f5c542 55%,#e8a820);
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
   filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
@@ -30,6 +30,7 @@ h1{font-family:"Kaiti SC","KaiTi","STKaiti",serif;font-size:clamp(18px,5.2vw,30p
 .hbtn{border:none;background:rgba(255,255,255,.16);color:#fff;font-size:15px;width:34px;height:30px;
   border-radius:9px;cursor:pointer}
 .hbtn:active{transform:scale(.92)}
+a.hbtn{display:flex;align-items:center;justify-content:center;text-decoration:none;line-height:1}
 html,body{max-width:100%;overflow-x:hidden}
 main{flex:1;display:flex;flex-direction:column;min-height:0;order:1}
 /* 二级地图打开时隐藏首页标题栏与右下信息流，避免与省份景点列表重叠 */
@@ -147,7 +148,7 @@ svg#map{display:block;width:100%;height:auto}
 .bubble .bs-rect,.bubble .bs-heart,.bubble .bs-balloon,.bubble .bs-cloud,.bubble .bs-badge,.bubble .bs-speech,.bubble .bs-flag,.bubble .bs-hex{filter:drop-shadow(0 2px 5px rgba(0,0,0,.35))}
 
 /* ===== 其他 ===== */
-#toast{position:fixed;left:50%;top:13vh;transform:translateX(-50%);background:rgba(20,40,30,.92);color:#ffe9a0;
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:rgba(20,40,30,.92);color:#ffe9a0;
   padding:10px 18px;border-radius:24px;font-size:13.5px;z-index:400;opacity:0;transition:opacity .4s;
   pointer-events:none;max-width:92vw;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.3)}
 /* ===== 弹层 ===== */
@@ -315,10 +316,10 @@ main.hide{display:none}
   filter:blur(6px);border-radius:50%;pointer-events:none}
 
 /* 地图页返回主页按钮 */
-#homeBackBtn{position:fixed;right:14px;top:calc(12px + env(safe-area-inset-top,0px));z-index:90;
-  background:linear-gradient(135deg,#14532d,#0f766e);color:#fff;border:none;padding:9px 16px;
-  border-radius:22px;font-size:12.5px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:6px;
-  box-shadow:0 4px 14px rgba(0,0,0,.3);border:1.5px solid rgba(255,255,255,.35);letter-spacing:1px}
+#homeBackBtn{position:fixed;right:10px;top:calc(10px + env(safe-area-inset-top,0px));z-index:90;
+  background:linear-gradient(135deg,#14532d,#0f766e);color:#fff;border:none;padding:0;
+  width:36px;height:36px;border-radius:50%;font-size:16px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 14px rgba(0,0,0,.3);border:1.5px solid rgba(255,255,255,.35)}
 #homeBackBtn:active{transform:scale(.94)}
 body.on-home #feedPane, body.on-home #tabBar, body.on-home #homeBackBtn{display:none}
 .home-credit{position:absolute;bottom:14px;left:0;right:0;z-index:3;color:rgba(255,255,255,.75);
@@ -336,10 +337,11 @@ body.on-home #feedPane, body.on-home #tabBar, body.on-home #homeBackBtn{display:
     <div class="home-hint">👆 点击任意处，踏上旅程</div>
   </div>
   <div class="home-credit">中国 · 锦绣山河 · 与你同行</div>
+  <a href="https://amu527.github.io/j/" onclick="event.stopPropagation()" style="position:fixed;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:96;background:rgba(20,83,45,.55);color:#fff;font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:20px;text-decoration:none;backdrop-filter:blur(6px)">🏠 工作台</a>
 </div>
 
 <!-- 地图页返回主页按钮 -->
-<button id="homeBackBtn" title="返回主页">🏠 返回主页</button>
+<button id="homeBackBtn" title="返回主页">🏠</button>
 
 <header>
   <h1>鑫鑫哥哥携最醉仙女及小跟班同行</h1>
@@ -347,6 +349,7 @@ body.on-home #feedPane, body.on-home #tabBar, body.on-home #homeBackBtn{display:
   <div class="statRow">
     <div class="stat">已打卡 <b id="cnt">0</b>/<span id="total">0</span>
       <div class="bar"><i id="barFill"></i></div></div>
+    <a class="hbtn" id="portalBtn" href="https://amu527.github.io/j/" title="返回工作台">🏠</a>
     <button class="hbtn" id="voiceBtn" title="语音播报开关">🔊</button>
     <button class="hbtn" id="resetBtn" title="重置打卡">↺</button>
   </div>
@@ -1859,57 +1862,8 @@ window.__amuApply=function(d){
 })();
 </script>
 
-<style id="xyToolbarCss">
-#xyToolbar{position:fixed;right:10px;bottom:12px;z-index:99999;display:flex;gap:6px;align-items:center;
- font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
-#xyToolbar button{border:none;cursor:pointer;font-family:inherit;font-size:12px;font-weight:700;
- padding:8px 12px;border-radius:20px;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25);
- background:rgba(20,83,45,.88);backdrop-filter:blur(6px);white-space:nowrap;transition:.15s}
-#xyToolbar button:active{transform:scale(.95)}
-#xyToolbar button.xy-up{background:rgba(14,159,110,.92)}
-@media(max-width:640px){#xyToolbar button{font-size:11px;padding:7px 10px}}
-</style>
-<div id="xyToolbar">
- <button class="xy-sv" onclick="xyOpenServer()">🚀 打开服务器</button>
- <button class="xy-up" onclick="xyUpdatePage()">🔄 一键更新</button>
-</div>
-<script>
-(function(){
-  window.xyOpenServer=function(){
-    try{ window.open(location.href,'_blank'); }catch(e){ location.href=location.href; }
-  };
-  function xyToast(msg){
-    var t=document.createElement('div');
-    t.textContent=msg;
-    t.style.cssText='position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:99999;background:rgba(20,40,30,.92);color:#fff;font-size:12.5px;font-weight:700;padding:9px 16px;border-radius:20px;box-shadow:0 6px 18px rgba(0,0,0,.3);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;pointer-events:none;transition:opacity .3s';
-    document.body.appendChild(t);
-    setTimeout(function(){ t.style.opacity='0'; setTimeout(function(){ t.remove(); },320); },1500);
-  }
-  window.xyToast=xyToast;
-  window.xyUpdatePage=function(){
-    var btn=document.querySelector('#xyToolbar .xy-up');
-    var old=btn?btn.textContent:'';
-    if(btn){ btn.textContent='⏳ 更新中…'; btn.disabled=true; }
-    var finish=function(msg){
-      if(btn){ btn.textContent=old||'🔄 一键更新'; btn.disabled=false; }
-      xyToast(msg);
-      setTimeout(function(){ location.replace(location.pathname+'?t='+Date.now()); },700);
-    };
-    fetch('version.json?t='+Date.now(),{cache:'no-store'})
-      .then(function(r){ return r.ok?r.json():null; })
-      .then(function(j){ finish(j&&j.version?('已更新到 '+j.version):'已刷新到最新'); })
-      .catch(function(){ finish('已刷新到最新'); });
-  };
-})();
-</script>
 
-<style id="xyHomeCss">
-#xyHomeBtn{position:fixed;left:12px;bottom:14px;z-index:99998;width:44px;height:44px;border-radius:50%;
- background:linear-gradient(135deg,#12a877,#0b8a5f);color:#fff;display:flex;align-items:center;justify-content:center;
- font-size:20px;text-decoration:none;box-shadow:0 6px 18px rgba(11,138,95,.35);
- font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-tap-highlight-color:transparent}
-#xyHomeBtn:active{transform:scale(.94)}
-</style>
-<a id="xyHomeBtn" href="https://amu527.github.io/j/" title="返回首页" aria-label="返回首页">🏠</a>
+
+
 </body>
 </html>
