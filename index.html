@@ -1186,7 +1186,7 @@ function doCheckin(spot){
   addFeedCard(spot, true, m);
   showFeed();
   updateFeedHead();
-  feedAutoHide(isMobileFeed() ? 6000 : 20000);
+  feedAutoHide(5000);
   // 版图外气泡框 + 引导线（永不消失）
   setTimeout(function(){
     var b = addBubble(spot, true, m);
